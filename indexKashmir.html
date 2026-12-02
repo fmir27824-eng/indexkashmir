@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mir Shawals Kashmir</title>
+<meta name="theme-color" content="#8a3b2e">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2420;--mu:#7a6e64;--ac:#8a3b2e;--ln:#e6ddd1;--red:#c0392b;--ok:#2e7d4f;--bl:#1f5fbf;--bd:#cbbca9;--hd:#f1e9dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1714;--card:#262019;--tx:#f1e9df;--mu:#a89b8d;--ac:#d98a76;--ln:#3a3128;--red:#ff7b6b;--ok:#6fcf97;--bl:#7ab0ff;--bd:#4a3d31;--hd:#2f2720}}
+:root[data-theme="dark"]{--bg:#1b1714;--card:#262019;--tx:#f1e9df;--mu:#a89b8d;--ac:#d98a76;--ln:#3a3128;--red:#ff7b6b;--ok:#6fcf97;--bl:#7ab0ff;--bd:#4a3d31;--hd:#2f2720}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px;text-align:center;border-bottom:1px solid var(--ln)}
+h1{margin:0;font:600 22px Georgia,serif;color:var(--ac)}
+header small{color:var(--mu)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:none;padding:9px 14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:20px;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:0 12px 40px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--ac);color:#fff;font:600 15px inherit}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:6px 5px;border:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:12px;background:var(--hd)}
+.r{text-align:right}.red{color:var(--red)}.grn{color:var(--ok)}.blu{color:var(--bl)}.ok{color:var(--ok)}
+.x{border:0;background:none;color:var(--mu);font-size:18px}
+.tot{display:flex;justify-content:space-between;gap:8px;text-align:center}
+.tot div{flex:1;padding:10px;border-radius:8px;background:var(--bg);border:1px solid var(--ln)}
+.tot b{display:block;font-size:17px}.tot span{font-size:12px;color:var(--mu)}
+.mu{color:var(--mu);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.tile{padding:24px 10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:14px;font:600 16px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px}.tile span{font-size:32px}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+.dots{display:flex;gap:12px}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ac)}.dot.f{background:var(--ac)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}.pad button{height:64px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:600 24px system-ui,sans-serif}
+#lock .err{color:var(--red);min-height:20px;font-size:14px}
+.lg{font-size:11.5px}.lg th,.lg td{padding:5px 2px;white-space:normal}.lg th{font-size:11px}.lg td:nth-child(1),.lg .r{white-space:nowrap}
+.rc{font-size:12.5px}.rc th,.rc td{white-space:normal;padding:6px 4px}.rc .r{white-space:nowrap}
+@media print{nav,header,.noprint{display:none!important}}
+</style></head>
+<body>
+<header><h1>Mir Shawals Kashmir</h1><small>Business ledger</small></header>
+<nav id="nav"></nav>
+<main id="v"></main>
+<div id="lock"></div>
+<script>
+var db={c:[],e:[]},tab='h',sel='',rdate='';
+try{var s=localStorage.getItem('msk');if(s)db=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem('msk',JSON.stringify(db))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function h(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function n(x){return Number(x)||0}
+function m(x){return n(x).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function cname(id){var c=db.c.filter(function(c){return c.id==id})[0];return c?c.name:'?'}
+var tabs=[['h','⌂ Home'],['c','Data Entry'],['i','Issue Items'],['r','Received Items'],['p','Payment'],['s','Stable'],['f','Search item'],['l','Ledger'],['t','Item Totals']];
+function nav(){if(tab!='h'){var cur=tabs.filter(function(t){return t[0]==tab})[0];$('nav').innerHTML='<button class="on" onclick="go(\'h\')">⌂ Home</button><b style="align-self:center;padding-left:6px">'+cur[1]+' · '+yr+(bk=='m'?' · 🔒 Merchants':'')+'</b>';return}$('nav').innerHTML=tab=='h'?'':tabs.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')}
+function go(t){tab=t;render()}
+function copts(){return '<option value="">Select '+(bk=='m'?'merchant':'customer')+'</option>'+db.c.filter(function(c){return (c.kind=='m')==(bk=='m')}).map(function(c){return '<option value="'+c.id+'"'+(sel==c.id?' selected':'')+'>'+h(c.name)+'</option>'}).join('')}
+function dateField(){return '<label>Date</label><input type="date" id="d" value="'+dd()+'">'}
+function render(){nav();var f={h:vH,c:vC,m:vM,i:vI,r:vR,p:vP,s:vS,f:vF,l:vL,t:vT}[tab];$('v').innerHTML=f();if(tab=='f')srch()}
+function bkText(){return 'MSKBACKUP1:'+btoa(unescape(encodeURIComponent(JSON.stringify(db))))}
+async function copyBackup(){
+  var t=bkText(),ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  var ta=$('bt');ta.value=t;ta.focus();ta.select();
+  try{if(!ok)ok=document.execCommand('copy')}catch(e){}
+  alert(ok?'Backup copied. Paste it in WhatsApp, Notes or email and keep it safe.':'Select all the text in the box, copy it, and paste it somewhere safe.');
+}
+function restoreText(){
+  var t=($('bt').value||'').trim();if(!t)return alert('Paste your backup text in the box first.');
+  try{if(t.indexOf('MSKBACKUP1:')==0)t=decodeURIComponent(escape(atob(t.slice(11))));var o=JSON.parse(t);if(!Array.isArray(o.c)||!Array.isArray(o.e))throw 0;if(!confirm('Replace all current data with this backup?'))return;db=o;save();render();alert('Backup restored')}catch(e){alert('This is not a valid backup text.')}
+}
+function vC(){
+  var M=bk=='m',CL=db.c.filter(function(c){return (c.kind=='m')==M});var list=CL.map(function(c){return '<tr><td>'+h(c.name)+'</td><td>'+h(c.mobile)+'</td><td>'+h(c.addr)+'</td><td><button class="x" onclick="delC('+c.id+')">×</button></td></tr>'}).join('');
+  return '<div class="card"><b>New '+(M?'merchant':'customer')+'</b><label>Name</label><input id="n"><label>Mobile number</label><div style="position:relative"><input id="mo" type="tel" placeholder="Type number or tap 📇 to import" style="padding-right:48px"><button type="button" onclick="pickContact()" title="Import from contacts" style="position:absolute;right:4px;top:4px;height:34px;width:40px;border:0;background:transparent;font-size:22px;cursor:pointer">📇</button></div><input type="file" id="cf" accept=".vcf,.csv,text/vcard,text/csv,text/x-vcard" style="display:none" onchange="loadContacts(this)"><div id="cpick"></div><label>Address</label><input id="ad"><button class="btn" onclick="addC()">Save '+(M?'merchant':'customer')+'</button></div>'+
+  '<div class="card"><b>'+(M?'Merchants':'Customers')+' ('+CL.length+')</b><div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Address</th><th></th></tr>'+(list||'<tr><td class="mu">No '+(M?'merchants':'customers')+' yet</td></tr>')+'</table></div></div>'+'<div class="card"><b>Backup &amp; restore</b><div class="mu">Entries are stored only on this device. Take a backup regularly.</div><button class="btn" onclick="backup()">Backup data</button><label>Restore from backup file</label><input type="file" accept=".json,application/json" onchange="restore(this)"><label>Or use text (works everywhere)</label><button class="btn alt" onclick="copyBackup()">Copy backup text</button><textarea id="bt" rows="3" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit" placeholder="Paste backup text here, then tap Restore from text"></textarea><button class="btn alt" onclick="restoreText()">Restore from text</button></div>'}
+function fillC(nm,tel){if(nm&&!$('n').value.trim())$('n').value=nm;if(tel)$('mo').value=String(tel).replace(/[^\d+]/g,'')}
+function fileFallback(){var f=$('cf');if(!f)return;var c=$('cpick');if(c)c.innerHTML='<div class="mu" style="margin-top:6px">Your phone does not allow direct access here. Choose your exported contacts file (.vcf or .csv).</div>';f.click()}
+function showCP(){$('cpick').innerHTML='<input id="cq" style="margin-top:8px" placeholder="Search '+CT.length+' contacts" oninput="listCT()" autocomplete="off"><div id="cl"></div>';listCT()}
+async function pickContact(){
+  try{
+    var P=window.Capacitor&&Capacitor.Plugins;
+    if(P&&P.Contacts&&P.Contacts.getContacts){
+      var pm=await P.Contacts.requestPermissions();
+      if(pm&&pm.contacts&&pm.contacts!='granted')return alert('Contacts permission was not allowed. Allow it in phone Settings > Apps > Mir Shawals Kashmir > Permissions.');
+      var r=await P.Contacts.getContacts({projection:{name:true,phones:true}});
+      CT=(r.contacts||[]).map(function(c){return{n:(c.name&&(c.name.display||((c.name.given||'')+' '+(c.name.family||'')).trim()))||'',t:(c.phones&&c.phones[0]&&c.phones[0].number)||''}}).filter(function(x){return x.t}).sort(function(x,y){return x.n.localeCompare(y.n)});
+      if(!CT.length)return alert('No contacts with phone numbers found.');
+      showCP();return}
+    if(navigator.contacts&&navigator.contacts.select){var q=await navigator.contacts.select(['name','tel'],{multiple:false});if(q&&q[0])fillC(q[0].name&&q[0].name[0],q[0].tel&&q[0].tel[0]);return}
+    fileFallback();
+  }catch(e){if(!e||e.name!='AbortError')fileFallback()}
+}
+var CT=[];
+function parseVcf(t){t=t.replace(/\r/g,'').replace(/\n[ \t]/g,'');var out=[];t.split(/BEGIN:VCARD/i).slice(1).forEach(function(c){var nm='',nn='',tel='';c.split('\n').forEach(function(l){var u=l.toUpperCase(),v=l.slice(l.indexOf(':')+1).trim();if(!nm&&/^FN[;:]/.test(u))nm=v;if(!nn&&/^N[;:]/.test(u))nn=v.split(';').filter(Boolean).reverse().join(' ');if(!tel&&/^TEL[;:]/.test(u))tel=v});nm=nm||nn;if(nm||tel)out.push({n:nm,t:tel})});return out}
+function csvRows(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(f);f=''}else if(ch=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(ch!='\r')f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function parseCsv(t){var R=csvRows(t);if(R.length<2)return[];var H=R[0].map(function(x){return x.trim().toLowerCase()});var ni=H.findIndex(function(x){return x=='name'||x=='full name'||x=='display name'}),fi=H.indexOf('first name'),li=H.indexOf('last name'),ti=H.findIndex(function(x){return /phone.*value|mobile|^phone|^tel/.test(x)});return R.slice(1).map(function(r){var nm=ni>=0?r[ni]:((fi>=0?r[fi]||'':'')+' '+(li>=0?r[li]||'':'')).trim();return{n:(nm||'').trim(),t:ti>=0?(r[ti]||'').trim():''}}).filter(function(x){return x.n||x.t})}
+function loadContacts(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{CT=/\.csv$/i.test(f.name)?parseCsv(r.result):parseVcf(r.result)}catch(e){CT=[]}if(!CT.length)return alert('No contacts found in this file.');$('cpick').innerHTML='<input id="cq" style="margin-top:8px" placeholder="Search '+CT.length+' contacts" oninput="listCT()" autocomplete="off"><div id="cl"></div>';listCT()};r.readAsText(f);inp.value=''}
+function listCT(){var q=$('cq').value.toLowerCase();$('cl').innerHTML=CT.filter(function(x){return (x.n+' '+x.t).toLowerCase().indexOf(q)>=0}).slice(0,30).map(function(x){return '<button class="btn alt" style="margin-top:6px;text-align:left" onclick="useCT('+CT.indexOf(x)+')">'+h(x.n||'(no name)')+' - '+h(x.t)+'</button>'}).join('')}
+function useCT(i){fillC(CT[i].n,CT[i].t);$('cpick').innerHTML=''}
+function cstat(){var P=window.Capacitor&&Capacitor.Plugins;if(P&&P.Contacts)return 'Phone contacts: ready.';if(window.self!==window.top)return 'Phone contacts are blocked because this app is open inside another page. Open the app link directly in Chrome, or use the contacts file.';if(navigator.contacts&&navigator.contacts.select)return 'Phone contacts: ready.';return 'Phone contacts are not available in this browser. Use the contacts file, or the installed Android app.'}
+function vM(){
+  var ML=db.c.filter(function(c){return c.kind=='m'});
+  var list=ML.map(function(c){return '<tr><td>'+h(c.name)+'</td><td>'+h(c.mobile)+'</td><td>'+h(c.addr)+'</td><td><button class="x" onclick="delC('+c.id+')">×</button></td></tr>'}).join('');
+  return '<div class="card"><b>New merchant</b><label>Name</label><input id="n"><label>Mobile number</label><div style="position:relative"><input id="mo" type="tel" placeholder="Type number or tap 📇 to import" style="padding-right:48px"><button type="button" onclick="pickContact()" title="Import from contacts" style="position:absolute;right:4px;top:4px;height:34px;width:40px;border:0;background:transparent;font-size:22px;cursor:pointer">📇</button></div><input type="file" id="cf" accept=".vcf,.csv,text/vcard,text/csv,text/x-vcard" style="display:none" onchange="loadContacts(this)"><div id="cpick"></div><label>Address</label><input id="ad"><button class="btn" onclick="addC(\'m\')">Save merchant</button></div>'+
+  '<div class="card"><b>Merchants ('+ML.length+')</b><div class="tw"><table><tr><th>Name</th><th>Mobile</th><th>Address</th><th></th></tr>'+(list||'<tr><td class="mu">No merchants yet</td></tr>')+'</table></div></div><div class="mu" style="padding:4px 6px">Merchants appear in Issue, Received, Payment, Stable, Ledger and Search, under their own heading.</div>'}
+function addC(k){var nm=$('n').value.trim();if(!nm)return alert('Enter name');db.c.push({id:Date.now(),kind:k||(bk=='m'?'m':'c'),name:nm,mobile:$('mo').value.trim(),addr:$('ad').value.trim()});save();render()}
+function delC(id){if(!confirm('Delete customer and all their entries?'))return;db.c=db.c.filter(function(c){return c.id!=id});db.e=db.e.filter(function(e){return e.cid!=id});save();render()}
+function vI(){return '<div class="card"><b>Issue items</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField()+'<label>Particular (item)</label><input id="it"><label>Quantity</label><input id="q" type="number" step="any"><button class="btn" onclick="addE(\'issue\')">Save issue</button></div>'+hist('issue')}
+function vR(){return '<div class="card"><b>Received items</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField()+'<label>Particular (item)</label><input id="it"><div class="row"><div><label>Quantity</label><input id="q" type="number" step="any" oninput="tt()"></div><div><label>Rate</label><input id="ra" type="number" step="any" oninput="tt()"></div></div><label>Total amount (Nayfazi)</label><input id="am" type="number" step="any"><button class="btn" onclick="addE(\'recv\')">Save received</button></div>'+hist('recv')}
+function vP(){return '<div class="card"><b>Payment (amount paid)</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField()+'<label>Amount paid</label><input id="am" type="number" step="any"><label>Payment mode</label><select id="pm" onchange="$(\'cn\').style.display=this.value==\'Cheque\'?\'block\':\'none\'"><option>Cash</option><option>Cheque</option></select><div id="cn" style="display:none"><label>Cheque number</label><input id="ck"></div><button class="btn" onclick="addE(\'pay\')">Save payment</button></div>'+hist('pay')}
+function pmode(e){return (e.mode||'Cash')+(e.chq?' #'+e.chq:'')}
+var fq='',ft='';
+function vF(){return '<div class="card"><b>Search item — '+yr+' book</b><label>Item name or customer</label><input id="sq2" value="'+h(fq)+'" placeholder="Type to search" oninput="srch()" autocomplete="off"><label>Type</label><select id="st" onchange="srch()">'+[['','All'],['issue','Issued'],['recv','Received'],['stable','Stable']].map(function(o){return '<option value="'+o[0]+'"'+(ft==o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div><div id="sres"></div>'}
+function srch(){
+  fq=$('sq2').value;ft=$('st').value;var k=fq.trim().toLowerCase(),o=$('sres');
+  if(!k){o.innerHTML='<div class="mu" style="padding:6px">Type an item name or customer name.</div>';return}
+  var R=db.e.filter(function(e){return ye(e)==yr&&inb(e.cid)&&e.type!='pay'&&(!ft||e.type==ft)&&(e.item.toLowerCase().indexOf(k)>=0||cname(e.cid).toLowerCase().indexOf(k)>=0)}).sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:y.id-x.id});
+  var T={issue:'Issued',recv:'Received',stable:'Stable'},qt={issue:0,recv:0,stable:0},am={recv:0,stable:0};
+  var rows=R.map(function(e){qt[e.type]+=e.qty;if(e.type!='issue')am[e.type]+=e.amt;return '<tr'+(e.type=='issue'?' class="red"':e.type=='stable'?' class="blu"':'')+'><td>'+e.date+'</td><td>'+h(cname(e.cid))+'</td><td>'+T[e.type]+'</td><td>'+h(e.item)+'</td><td class="r">'+m(e.qty)+'</td><td class="r">'+(e.rate?m(e.rate):'')+'</td><td class="r">'+(e.type=='issue'?'':m(e.amt))+'</td></tr>'}).join('');
+  o.innerHTML='<div class="card"><div class="tot"><div><span>Issued qty</span><b class="red">'+m(qt.issue)+'</b></div><div><span>Received qty</span><b>'+m(qt.recv)+'</b></div><div><span>Stable qty</span><b class="blu">'+m(qt.stable)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Received amt</span><b>'+m(am.recv)+'</b></div><div><span>Stable amt</span><b class="blu">'+m(am.stable)+'</b></div></div></div><div class="card"><b>'+R.length+' result(s)</b><div class="tw"><table><tr><th>Date</th><th>Customer</th><th>Type</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+(rows||'<tr><td class="mu">No match</td></tr>')+'</table></div></div>';
+}
+var yr=(function(){try{return localStorage.getItem('msk_yr')}catch(e){return null}})()||String(new Date().getFullYear());
+function ye(e){return String(e.date||'').slice(0,4)}
+function ye2(){return db.e.filter(function(e){return ye(e)==yr&&inb(e.cid)})}
+function dd(){var t=today();return t.slice(0,4)==yr?t:yr+t.slice(4)}
+function years(){var o={};o[String(new Date().getFullYear())]=1;o[yr]=1;(db.yrs||[]).forEach(function(y){o[y]=1});db.e.forEach(function(e){o[ye(e)]=1});return Object.keys(o).sort().reverse()}
+function setYr(v){yr=v;try{localStorage.setItem('msk_yr',v)}catch(e){}rdate='';render()}
+function addYr(){var v=prompt('Enter the new year, e.g. 2027');if(!v)return;v=v.trim();if(!/^\d{4}$/.test(v))return alert('Enter a 4-digit year');if(!db.yrs)db.yrs=[];if(db.yrs.indexOf(v)<0)db.yrs.push(v);save();setYr(v)}
+function bfwd(cid){return sums(db.e.filter(function(e){return e.cid==cid&&ye(e)<yr})).fz}
+var bk='c';
+function inb(cid){var c=db.c.filter(function(x){return x.id==cid})[0];return !!c&&((c.kind=='m')==(bk=='m'))}
+function getMPin(){try{return localStorage.getItem('msk_mpin')}catch(e){return null}}
+function openMerch(){showLock(getMPin()?'munlock':'mset')}
+function backCust(){bk='c';sel='';rdate='';tab='h';render()}
+function enterM(){bk='m';sel='';rdate='';$('lock').style.display='none';tab='h';render()}
+async function mpk(p){
+  if(L.mode=='munlock'||L.mode=='mverify'){
+    if(await hp('m|'+p)==getMPin()){L.fails=0;if(L.mode=='munlock'){enterM()}else{L.mode='mset';L.cancel=true;L.err=''}}
+    else{L.fails++;L.err='Wrong PIN';if(L.fails>=5){L.until=Date.now()+30000;L.fails=0;L.err='Too many tries. Wait 30 seconds.'}}
+  }else if(L.mode=='mset'){
+    if(await hp(p)==getPin()){L.err='Choose a different PIN from the app PIN.'}else{L.first=p;L.mode='mconfirm';L.err=''}
+  }else if(L.mode=='mconfirm'){
+    if(p==L.first){try{localStorage.setItem('msk_mpin',await hp('m|'+p))}catch(e){}enterM()}else{L.mode='mset';L.err='PINs did not match. Try again.'}
+  }
+}
+function sd(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)}
+function vH(){var ic={c:'👤',m:'🏪',i:'📤',r:'📥',p:'💵',s:'🏷️',l:'📒',t:'📊',f:'🔍'};return (bk=='m'?'<div class="card" style="margin-top:12px;border-color:var(--ac)"><b>🔒 Merchant book</b><div class="mu">Only merchants are shown here. Customers are hidden.</div></div>':'')+'<div class="card" style="margin-top:12px"><b>Ledger book (year)</b><div class="row"><select onchange="setYr(this.value)">'+years().map(function(y){return '<option'+(y==yr?' selected':'')+'>'+y+'</option>'}).join('')+'</select><button class="btn alt" style="margin-top:0" onclick="addYr()">+ New year</button></div><div class="mu" style="margin-top:8px">Each year has its own ledger. The closing balance carries forward to the next year.</div></div><div class="grid">'+tabs.slice(1).map(function(t){return '<button class="tile" onclick="go(\''+t[0]+'\')"><span>'+ic[t[0]]+'</span>'+t[1]+'</button>'}).join('')+(bk=='m'?'<button class="tile" onclick="backCust()"><span>👥</span>Back to Customers</button>':'<button class="tile" onclick="openMerch()"><span>🔒</span>Merchants</button>')+'</div><div class="row" style="margin-top:14px"><button class="btn alt" onclick="showLock(\''+(bk=='m'?'mverify':'verify')+'\')">'+(bk=='m'?'Change merchant PIN':'Change PIN')+'</button><button class="btn" onclick="showLock()">Lock now</button></div>'}
+var L={mode:'',buf:'',first:'',cancel:false,fails:0,until:0,err:''};
+function getPin(){try{return localStorage.getItem('msk_pin')}catch(e){return null}}
+async function hp(p){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('msk|'+p));return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}catch(e){var x=5381;for(var i=0;i<p.length;i++)x=((x<<5)+x+p.charCodeAt(i))|0;return 'w'+x}}
+function showLock(mode){if(!mode||mode=='unlock'){bk='c';sel='';rdate=''}L.mode=mode||(getPin()?'unlock':'set');L.buf='';L.first='';L.cancel=!!mode;L.err='';$('lock').style.display='flex';drawLock()}
+function hw(w){return hp('rec|'+String(w).trim().toLowerCase())}
+function getRec(){try{return localStorage.getItem('msk_rec')}catch(e){return null}}
+function drawLock(){
+  var T={munlock:'Enter merchant PIN',mset:'Create a merchant PIN',mconfirm:'Confirm merchant PIN',mverify:'Enter current merchant PIN',unlock:'Enter PIN',verify:'Enter current PIN',set:'Create a 4-digit PIN',confirm:'Confirm new PIN'};
+  var hd='<h1>Mir Shawals Kashmir</h1>';
+  if(L.mode=='forgot'||L.mode=='mforgot'||L.mode=='recov'){
+    var f=L.mode!='recov';
+    $('lock').innerHTML=hd+'<b>'+(f?(L.mode=='mforgot'?'Forgot merchant PIN':'Forgot PIN'):'Create a recovery word')+'</b><div class="mu" style="max-width:280px;text-align:center">'+(f?'Enter your recovery word to set a new PIN.':'If you forget your PIN, this word lets you set a new one. Remember it and keep it private.')+'</div><input id="rw" style="max-width:260px" placeholder="Recovery word" autocomplete="off"><div class="err">'+L.err+'</div><button class="btn" style="width:220px" onclick="recGo()">'+(f?'Reset PIN':'Save')+'</button>'+(f?'<button class="btn alt" style="width:220px" onclick="showLock(\''+(L.mode=='mforgot'?'munlock':'')+'\')">Back</button>'+(L.mode=='forgot'?'<button class="btn alt" style="width:220px;color:var(--red);border-color:var(--red)" onclick="wipe()">Erase all data and reset</button>':'')+'':(L.cancel?'<button class="btn alt" style="width:220px" onclick="$(\'lock\').style.display=\'none\'">Later</button>':''));
+    return}
+  var d='';for(var i=0;i<4;i++)d+='<div class="dot'+(i<L.buf.length?' f':'')+'"></div>';
+  var k='';[1,2,3,4,5,6,7,8,9,'',0,'\u232b'].forEach(function(x){k+=x===''?'<span></span>':'<button onclick="pk(\''+x+'\')">'+x+'</button>'});
+  $('lock').innerHTML=hd+'<b>'+T[L.mode]+'</b><div class="dots">'+d+'</div><div class="err">'+L.err+'</div><div class="pad">'+k+'</div>'+(L.cancel?'<button class="btn alt" style="width:200px" onclick="$(\'lock\').style.display=\'none\'">Cancel</button>':'')+(L.mode=='unlock'?'<button class="btn alt" style="width:200px" onclick="showLock(\'forgot\')">Forgot PIN?</button>':'')+(L.mode=='munlock'?'<button class="btn alt" style="width:200px" onclick="showLock(\'mforgot\')">Forgot merchant PIN?</button>':'');
+}
+async function recGo(){
+  var w=$('rw').value.trim();
+  if(w.length<3){L.err='Use at least 3 characters';return drawLock()}
+  if(L.mode=='recov'){try{localStorage.setItem('msk_rec',await hw(w))}catch(e){}$('lock').style.display='none';tab='h';render();return}
+  if(!getRec()){L.err='No recovery word was set. You can only erase all data.';return drawLock()}
+  if(await hw(w)==getRec()){L.mode=(L.mode=='mforgot'?'mset':'set');L.cancel=false;L.err='';L.buf='';drawLock()}
+  else{L.err='Wrong recovery word';drawLock()}
+}
+function wipe(){
+  if(!confirm('This deletes ALL customers and entries on this device. Continue?'))return;
+  if(!confirm('Are you sure? This cannot be undone unless you have a backup file.'))return;
+  try{localStorage.removeItem('msk');localStorage.removeItem('msk_pin');localStorage.removeItem('msk_rec');localStorage.removeItem('msk_mpin')}catch(e){}
+  db={c:[],e:[]};showLock();
+}
+async function pk(x){
+  if(Date.now()<L.until){L.err='Too many tries. Please wait.';return drawLock()}
+  if(x=='\u232b')L.buf=L.buf.slice(0,-1);else if(L.buf.length<4)L.buf+=x;
+  L.err='';drawLock();if(L.buf.length<4)return;
+  var p=L.buf;L.buf='';if(L.mode[0]=='m'){await mpk(p);drawLock();return}
+  if(L.mode=='unlock'||L.mode=='verify'){
+    if(await hp(p)==getPin()){L.fails=0;
+      if(L.mode=='unlock'){if(!getRec()){showLock('recov');return}$('lock').style.display='none';tab='h';render()}
+      else{L.mode='set';L.cancel=true}}
+    else{L.fails++;L.err='Wrong PIN';if(L.fails>=5){L.until=Date.now()+30000;L.fails=0;L.err='Too many tries. Wait 30 seconds.'}}
+  }else if(L.mode=='set'){L.first=p;L.mode='confirm'}
+  else if(L.mode=='confirm'){
+    if(p==L.first){try{localStorage.setItem('msk_pin',await hp(p))}catch(e){}
+      if(!getRec()){L.mode='recov';L.cancel=false;L.err=''}else{$('lock').style.display='none';tab='h';render()}}
+    else{L.mode='set';L.err='PINs did not match. Try again.'}}
+  drawLock();
+}
+var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000&&getPin()&&$('lock').style.display!='flex')showLock()});
+function sr(x){x=n(x);var f=x-Math.floor(x);return f>=0.4999?Math.ceil(x):Math.round(x*100)/100}
+function vS(){return '<div class="card"><b>Stable</b><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select id="cs" onchange="sel=this.value">'+copts()+'</select>'+dateField()+'<label>Particular (item)</label><input id="it"><div class="row"><div><label>Quantity</label><input id="q" type="number" step="any" oninput="ts()"></div><div><label>Rate</label><input id="ra" type="number" step="any" oninput="ts()"></div></div><div class="mu" id="sq">Counted quantity: 0</div><label>Total amount</label><input id="am" readonly><button class="btn" onclick="addE(\'stable\')">Save stable</button></div>'+hist('stable')}
+function ts(){var q=sr($('q').value);$('sq').textContent='Counted quantity: '+q;$('am').value=Math.round(q*n($('ra').value)*100)/100||''}
+function tt(){$('am').value=n($('q').value)*n($('ra').value)||''}
+function addE(t){
+  var cid=$('cs').value;if(!cid)return alert('Select customer');
+  var e={id:Date.now(),cid:cid,type:t,date:$('d').value||today()};
+  if(t!='pay'){e.item=$('it').value.trim();e.qty=n($('q').value);if(!e.item||!e.qty)return alert('Enter item and quantity')}
+  if(t=='recv'){e.rate=n($('ra').value);e.amt=n($('am').value)||e.qty*e.rate}
+  if(t=='stable'){e.rawq=e.qty;e.qty=sr(e.qty);if(!e.qty)return alert('Quantity rounds to 0');e.rate=n($('ra').value);e.amt=Math.round(e.qty*e.rate*100)/100}
+  if(t=='pay'){e.amt=n($('am').value);if(!e.amt)return alert('Enter amount');e.mode=$('pm').value;e.chq=$('ck').value.trim();if(e.mode=='Cheque'&&!e.chq)return alert('Enter cheque number')}
+  sel=cid;db.e.push(e);save();if(ye(e)!=yr)alert('Saved in the '+ye(e)+' ledger book, because of the date.');render()}
+function delE(id){if(!confirm('Delete this entry?'))return;db.e=db.e.filter(function(e){return e.id!=id});save();render()}
+function hist(t){
+  var l=db.e.filter(function(e){return e.type==t&&ye(e)==yr&&inb(e.cid)}).sort(function(a,b){return b.id-a.id}).slice(0,15);
+  var rows=l.map(function(e){return '<tr class="'+(t=='issue'?'red':t=='pay'?'grn':t=='stable'?'blu':'')+'"><td>'+e.date+'</td><td>'+h(cname(e.cid))+'</td>'+(t=='pay'?'<td>'+h(pmode(e))+'</td>':'<td>'+h(e.item)+'</td><td class="r">'+m(e.qty)+'</td>')+(t=='issue'?'':'<td class="r">'+m(e.amt)+'</td>')+'<td><button class="x" onclick="delE('+e.id+')">×</button></td></tr>'}).join('');
+  return '<div class="card"><b>Recent entries</b><div class="tw"><table>'+(rows||'<tr><td class="mu">Nothing yet</td></tr>')+'</table></div></div>'}
+function sums(es){var r={iss:0,rec:0,pay:0,stb:0};es.forEach(function(e){if(e.type=='issue')r.iss+=e.qty;if(e.type=='recv')r.rec+=e.amt;if(e.type=='pay')r.pay+=e.amt;if(e.type=='stable')r.stb+=e.amt});r.fz=r.rec-r.pay;return r}
+function vL(){
+  var o='<div class="card"><label>'+(bk=='m'?'Merchant':'Customer')+'</label><select onchange="sel=this.value;render()">'+copts()+'</select></div>';
+  if(!sel)return o;
+  var c=db.c.filter(function(c){return c.id==sel})[0];if(!c)return o;
+  var es=db.e.filter(function(e){return e.cid==sel&&ye(e)==yr}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id-b.id});
+  var s=sums(es),bf=bfwd(sel);
+  var rows=es.map(function(e){return '<tr class="'+(e.type=='issue'?'red':e.type=='pay'?'grn':e.type=='stable'?'blu':'')+'"><td>'+sd(e.date)+'</td><td>'+(e.type=='issue'?'Issued':e.type=='stable'?'Stable':e.type=='recv'?'Received':'Paid')+'</td><td>'+h(e.type=='pay'?pmode(e):(e.item||''))+'</td><td class="r">'+(e.qty?m(e.qty):'')+'</td><td class="r">'+(e.rate?m(e.rate):'')+'</td><td class="r">'+(e.type=='recv'?m(e.amt):'')+'</td><td class="r">'+(e.type=='stable'?m(e.amt):'')+'</td><td class="r">'+(e.type=='pay'?m(e.amt):'')+'</td></tr>'}).join('');
+  var dates=[];es.forEach(function(e){if(dates.indexOf(e.date)<0)dates.push(e.date)});
+  if(!rdate||(rdate!='ALL'&&dates.indexOf(rdate)<0))rdate=dates[dates.length-1]||'';
+  return o+'<div class="card"><b>'+h(c.name)+'</b> <span class="mu">('+(c.kind=='m'?'Merchant · ':'')+yr+' book)</span><div class="mu">'+h(c.mobile)+(c.addr?' · '+h(c.addr):'')+'</div></div>'+
+  '<div class="card"><div class="tot"><div><span>Received (Nayfazi)</span><b>'+m(s.rec)+'</b></div><div><span>Paid</span><b class="grn">'+m(s.pay)+'</b></div><div><span>Fazil</span><b class="'+(s.fz>0?'':'ok')+'">'+m(s.fz)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Brought forward</span><b>'+m(bf)+'</b></div><div><span>Closing balance</span><b>'+m(bf+s.fz)+'</b></div></div></div>'+
+  '<div class="card"><div class="tw"><table class="lg"><tr><th>Date</th><th>Type</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Recd</th><th class="r">Stable</th><th class="r">Paid</th></tr>'+(rows?rows+'<tr><th colspan="5">Total</th><th class="r">'+m(s.rec)+'</th><th class="r blu">'+m(s.stb)+'</th><th class="r grn">'+m(s.pay)+'</th></tr>':'<tr><td class="mu">No entries</td></tr>')+'</table></div></div>'+csum(es)+
+  (dates.length?'<div class="card noprint"><b>Receipt</b><label>Date</label><select onchange="rdate=this.value;render()">'+'<option value="ALL"'+(rdate=='ALL'?' selected':'')+'>All dates</option>'+dates.map(function(d){var x=es.filter(function(e){return e.date==d});var ni=x.filter(function(e){return e.type=='issue'}).length;return '<option value="'+d+'"'+(d==rdate?' selected':'')+'>'+d+' ('+ni+' issued, '+(x.length-ni)+' other)</option>'}).join('')+'</select><button class="btn alt" onclick="window.print()">Print receipt</button><button class="btn" onclick="saveReceipt()">Save receipt file (open &amp; print)</button><button class="btn alt" onclick="shareReceipt()">Share receipt as text</button></div>'+receipt(c,es):'')}
+async function saveFile(name,data,mime){
+  try{if(window.claude&&claude.use){var d=await claude.use('downloads');if(d){await d.save({filename:name,data:data});return true}}}catch(e){if(e&&e.code=='declined')return false}
+  try{var C=window.Capacitor,P=C&&C.Plugins;if(P&&P.Filesystem&&P.Share){var r=await P.Filesystem.writeFile({path:name,data:data,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:name,url:r.uri});return true}}catch(e){if(e&&/cancel/i.test(e.message||''))return false}
+  try{var b=new Blob([data],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){alert('Could not save the file');return false}
+}
+async function saveReceipt(){
+  var el=$('rcpt');if(!el)return;
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt</title><style>body{font:15px system-ui,sans-serif;padding:20px;max-width:600px;margin:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border:1px solid #bbb;text-align:left}.r{text-align:right}.red{color:#c0392b}.grn{color:#2e7d4f}.blu{color:#1f5fbf}.mu{color:#777}@media print{button{display:none}}</style></head><body><p><button onclick="window.print()">Print</button></p>'+el.innerHTML+'</body></html>';
+  var fn=('receipt-'+cname(sel)+'-'+rdate).replace(/[^A-Za-z0-9-]+/g,'-')+'.html';
+  await saveFile(fn,html,'text/html');
+}
+function receiptText(){
+  var c=db.c.filter(function(c){return c.id==sel})[0];if(!c)return '';
+  var no=(db.rc||{})[c.id+'|'+rdate]||'';
+  var d=db.e.filter(function(e){return e.cid==sel&&ye(e)==yr&&(rdate=='ALL'||e.date==rdate)});var s=sums(d);
+  var L=['Mir Shawals Kashmir - Receipt','Receipt No. '+no,c.name+' - '+(rdate=='ALL'?'All dates':rdate),''];
+  var sec=function(t,ty,f){var l=d.filter(function(e){return e.type==ty});if(l.length){L.push(t+':');l.forEach(function(e){L.push(' '+(rdate=='ALL'?e.date+' ':'')+f(e))});L.push('')}};
+  var line=function(e){return e.item+' | Qty '+m(e.qty)+' | Rate '+m(e.rate)+' | Amount '+m(e.amt)};
+  sec('Issued items','issue',function(e){return e.item+' | Qty '+m(e.qty)});
+  sec('Received items','recv',line);sec('Stable','stable',line);
+  sec('Payment','pay',function(e){return pmode(e)+' | Amount '+m(e.amt)});
+  L.push('Received total: '+m(s.rec),'Stable total: '+m(s.stb),'Paid: '+m(s.pay),'Fazil: '+m(s.fz));
+  return L.join('\n');
+}
+async function shareReceipt(){
+  var t=receiptText();if(!t)return;
+  try{var P=window.Capacitor&&Capacitor.Plugins;if(P&&P.Share){await P.Share.share({title:'Receipt',text:t});return}}catch(e){return}
+  try{if(navigator.share){await navigator.share({title:'Receipt',text:t});return}}catch(e){if(e&&e.name=='AbortError')return}
+  try{await navigator.clipboard.writeText(t);alert('Receipt copied. Paste it in WhatsApp or SMS.')}catch(e){prompt('Copy the receipt:',t)}
+}
+async function backup(){await saveFile('MirShawals-backup-'+today()+'.json',JSON.stringify(db),'application/json')}
+function restore(inp){
+  var f=inp.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);if(!Array.isArray(o.c)||!Array.isArray(o.e))throw 0;if(!confirm('Replace all current data with this backup?'))return;db=o;save();render();alert('Backup restored')}catch(e){alert('This is not a valid backup file')}};
+  r.readAsText(f);inp.value='';
+}
+function csum(es){
+  var t={};es.forEach(function(e){if(e.type=='pay'||e.type=='stable')return;var k=e.item.toLowerCase();var r=t[k]||(t[k]={n:e.item,iq:0,rq:0,ra:0});if(e.type=='issue')r.iq+=e.qty;else{r.rq+=e.qty;r.ra+=e.amt}});
+  var rows=Object.keys(t).sort().map(function(k){var r=t[k];return '<tr><td>'+h(r.n)+'</td><td class="r red">'+m(r.iq)+'</td><td class="r">'+m(r.rq)+'</td><td class="r">'+m(r.ra)+'</td></tr>'}).join('');
+  var s=sums(es),rq=0;es.forEach(function(e){if(e.type=='recv')rq+=e.qty});
+  return '<div class="card"><b>Summary</b><div class="tw"><table><tr><th>Item</th><th class="r">Issued qty</th><th class="r">Received qty</th><th class="r">Amount</th></tr>'+rows+'<tr><th>Total</th><th class="r red">'+m(s.iss)+'</th><th class="r">'+m(rq)+'</th><th class="r">'+m(s.rec)+'</th></tr></table></div><div class="tot" style="margin-top:10px"><div><span>Received (Nayfazi)</span><b>'+m(s.rec)+'</b></div><div><span>Paid</span><b class="grn">'+m(s.pay)+'</b></div><div><span>Fazil</span><b>'+m(s.fz)+'</b></div><div><span>Stable</span><b class="blu">'+m(s.stb)+'</b></div></div></div>'}
+function receipt(c,es){
+  if(!db.rc)db.rc={};var key=c.id+'|'+rdate;if(!db.rc[key]){db.rn=(db.rn||0)+1;db.rc[key]=db.rn;save()}var no=db.rc[key];
+  var d=es.filter(function(e){return rdate=='ALL'||e.date==rdate});var s=sums(d);
+  var dp=function(e){return rdate=='ALL'?e.date+' - ':''};
+  var sec=function(t,ty,f){var l=d.filter(function(e){return e.type==ty});return l.length?'<tr><th colspan="4">'+t+'</th></tr>'+l.map(f).join(''):''};
+  var row=function(e,cls,nm,q,r,a){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+dp(e)+nm+'</td><td class="r">'+q+'</td><td class="r">'+r+'</td><td class="r">'+a+'</td></tr>'};
+  var rows=sec('Issued items','issue',function(e){return row(e,'red',h(e.item),m(e.qty),'','')})+sec('Received items','recv',function(e){return row(e,'',h(e.item),m(e.qty),m(e.rate),m(e.amt))})+sec('Stable','stable',function(e){return row(e,'blu',h(e.item),m(e.qty),m(e.rate),m(e.amt))})+sec('Payment','pay',function(e){return row(e,'grn',h(pmode(e)),'','',m(e.amt))});
+  var tr=function(l,v,c){return '<tr><th colspan="3">'+l+'</th><th class="r '+(c||'')+'">'+v+'</th></tr>'};
+  return '<div class="card" id="rcpt"><b>Mir Shawals Kashmir — Receipt</b><div class="mu"><b>Receipt No. '+no+'</b></div><div class="mu">'+h(c.name)+' · '+(rdate=='ALL'?'All dates':rdate)+'</div><table class="rc"><tr><th>Particular</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>'+rows+tr('Received total',m(s.rec))+tr('Stable total',m(s.stb),'blu')+tr('Paid',m(s.pay),'grn')+tr('Fazil (this date)',m(s.fz))+'</table></div>'}
+function vT(){
+  var t={};ye2().forEach(function(e){if(e.type=='pay')return;var k=e.item.toLowerCase();var r=t[k]||(t[k]={n:e.item,iq:0,rq:0,ra:0,sq:0,sa:0});if(e.type=='issue')r.iq+=e.qty;else if(e.type=='stable'){r.sq+=e.qty;r.sa+=e.amt}else{r.rq+=e.qty;r.ra+=e.amt}});
+  var rows=Object.keys(t).sort().map(function(k){var r=t[k];return '<tr><td>'+h(r.n)+'</td><td class="r red">'+m(r.iq)+'</td><td class="r">'+m(r.rq)+'</td><td class="r">'+m(r.ra)+'</td><td class="r blu">'+m(r.sq)+'</td><td class="r blu">'+m(r.sa)+'</td></tr>'}).join('');
+  var YE=ye2();var s=sums(YE),cash=0,chq=0;YE.forEach(function(e){if(e.type=='pay'){if(e.mode=='Cheque')chq+=e.amt;else cash+=e.amt}});
+  return '<div class="card"><b>Year '+yr+'</b><div class="tot" style="margin-top:8px"><div><span>Total issued (qty)</span><b class="red">'+m(s.iss)+'</b></div><div><span>Received (Nayfazi)</span><b>'+m(s.rec)+'</b></div><div><span>Stable</span><b class="blu">'+m(s.stb)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Total paid</span><b class="grn">'+m(s.pay)+'</b></div><div><span>Cash</span><b class="grn">'+m(cash)+'</b></div><div><span>Cheque</span><b class="grn">'+m(chq)+'</b></div></div><div class="tot" style="margin-top:8px"><div><span>Fazil</span><b>'+m(s.fz)+'</b></div></div></div>'+
+  '<div class="card"><b>Item-wise totals</b><div class="tw"><table><tr><th>Item</th><th class="r">Issued qty</th><th class="r">Received qty</th><th class="r">Received amt</th><th class="r">Stable qty</th><th class="r">Stable amt</th></tr>'+(rows||'<tr><td class="mu">No items yet</td></tr>')+'</table></div></div>'}
+render();showLock();
+</script></body></html>
